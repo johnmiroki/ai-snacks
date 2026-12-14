@@ -1,0 +1,621 @@
+{
+  "title": "pstack — Skill Map & Engineering Playbooks",
+  "description": "A source-linked guide to 60 pstack skills, 22 playbooks and three Benny automation skills: when to use each, how they compose, and what the design can and cannot guarantee.",
+  "date": "2026-12-14",
+  "upstreamCommit": "0a7e681e52d45436846fd182ca728e7d5b5f7435",
+  "upstream": "https://github.com/cursor/plugins/tree/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack",
+  "counts": {
+    "skills": 60,
+    "principles": 24,
+    "playbooks": 22,
+    "automation": 3
+  },
+  "sections": [
+    {
+      "title": "Start here: the mental model",
+      "body": "pstack is Lauren Tan (poteto)'s opinionated engineering workflow for agents, not 60 unrelated commands. poteto-mode is the dispatcher: classify the task, open a playbook, apply relevant principles, delegate capabilities as needed, and verify. Playbooks are internal step lists, not slash commands. Principles are leaf skills that guide decisions across workflows; most users rarely invoke them directly. The labels on this page are editorial categories, not an official taxonomy."
+    },
+    {
+      "title": "Install and invoke",
+      "body": "Cursor: /add-plugin pstack, then /setup-pstack. Start a substantial task with /poteto-mode plus a goal and a measurable definition of done. Use /poteto-help for discovery. Cursor Custom Modes can keep the mode active across turns; ordinary skill invocation is attached to a turn. Claude Code: /plugin marketplace add cursor/plugins, then /plugin install pstack@cursor-plugins; invoke /pstack:poteto-mode or /pstack:setup-pstack. The upstream Claude adapter maps Cursor-specific tools and skips unsupported features. Other harnesses may read Agent Skills files, but reading them is not equivalent to reproducing the orchestration. The backnotprop/pstack mirror is separate and not part of these counts."
+    },
+    {
+      "title": "Names that are easy to confuse",
+      "body": "how = present implementation; why = rationale or history; teach = understandable synthesis. arena = competing solutions to the same brief; swarm = parallel slices or a race; interrogate = adversarial review of a diff. blast-radius looks outside the diff. recall = recent cross-chat context; ketchup = changes in the current chat; session-pickup = resume a specific branch or chat. reflect learns from a completed task; correct prevents recurring mistakes structurally; no-prose removes redundant instructions through testing; automate-me captures personal working habits. figure-it-out designs an unusual run; autonomous-run executes toward a checkable finish condition. bro and ketchup are memorable shorthand for plain-language explanation and catching up."
+    },
+    {
+      "title": "Example: retry creates duplicate records",
+      "body": "Prompt: /poteto-mode — Reproduce duplicate delivery after a failed outbound request; isolate the cause; preserve API behavior; prove that retrying the original request produces no extra record. The bug-fix playbook starts with reproduction and runtime evidence, may use why for regression history, architect for a boundary change and tdd for a cheap failing test. The idempotency and root-cause principles guide the design. Verify on the same surface; do not confuse passing unit tests with an actual reproduction passing. Use blast-radius when downstream effects are unclear, and reflect after the session if a durable lesson emerged. This is illustrative, not a recorded execution."
+    },
+    {
+      "title": "Example: evaluate a skill, not a vibe",
+      "body": "Prompt: /poteto-mode — Run the eval playbook on a proposed change to our review skill. Compare against the unchanged control on representative tasks. Freeze the rubric, models, inputs and promotion threshold; isolate workspaces and conceal experiment membership; repeat trials, grade deterministically where possible, and inspect transcripts for adherence and contamination. Measure correctness, regressions, human interventions, elapsed time and token use. Compare vanilla, selected skills and full mode before adopting everything."
+    },
+    {
+      "title": "Practical adoption (editorial assessment)",
+      "body": "Start with poteto-mode for expensive mistakes, teach for understanding, interrogate for review, and reflect/correct/no-prose for improvement. The greatest design strength is turning recurring mistakes into enforceable structure and verifying real behavior. The biggest limitations are probabilistic Markdown orchestration, duplicated work and token cost in multi-agent runs, and Cursor-specific dependencies. More agents do not automatically mean independent evidence or higher quality. Use lightweight direct execution for trivial edits and stronger workflows for irreversible or complex changes. No controlled effectiveness benchmark was run for this page; these are design judgments, not measured productivity claims."
+    },
+    {
+      "title": "Scope and evidence",
+      "body": "Inventory pinned to cursor/plugins commit 0a7e681e52d45436846fd182ca728e7d5b5f7435. Counts include 36 ordinary top-level skills and 24 principle skills, plus 22 internal playbooks and three skills in the separate Benny pack. Names were enumerated from the Git tree. Descriptions are editorial summaries based on the upstream help, mode rules, representative leaf definitions and all playbooks; not verbatim prompts or a claim that every leaf was executed. No harness installation, runtime test, token measurement or comparative benchmark was performed. Model defaults and adapters can change; consult the pinned sources and current upstream before using them. Cursor-team-kit provides deslop/control-ui/control-cli; Cursor supplies loop/create-skill; these are not pstack skills."
+    }
+  ],
+  "groups": [
+    {
+      "title": "Start and configure",
+      "kind": "Skill",
+      "items": [
+        {
+          "name": "poteto-mode",
+          "when": "Nontrivial engineering task with a goal and a pass/fail check.",
+          "output": "Selects a playbook, delegates work, applies principles and verifies outcomes.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/SKILL.md"
+        },
+        {
+          "name": "poteto-help",
+          "when": "You do not know which command or workflow fits.",
+          "output": "Explains the appropriate workflow and supplies a prompt without starting the work.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-help/SKILL.md"
+        },
+        {
+          "name": "setup-pstack",
+          "when": "First install or change model roles and reasoning budget.",
+          "output": "Writes harness-specific model configuration; offers project verification setup.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/setup-pstack/SKILL.md"
+        }
+      ]
+    },
+    {
+      "title": "Define and understand",
+      "kind": "Skill",
+      "items": [
+        {
+          "name": "sharpen",
+          "when": "Your task description needs more substance before execution.",
+          "output": "A refined prompt with methods, inputs and verification; does not execute it.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/sharpen/SKILL.md"
+        },
+        {
+          "name": "reframe",
+          "when": "You lack the technical vocabulary for an idea.",
+          "output": "Researches expert concepts and rewrites the description.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/reframe/SKILL.md"
+        },
+        {
+          "name": "in-your-own-words",
+          "when": "You need to check whether the agent understood your goal.",
+          "output": "Restates the task in its own words.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/in-your-own-words/SKILL.md"
+        },
+        {
+          "name": "how",
+          "when": "You need to understand implementation or where a change belongs.",
+          "output": "A grounded account of current code.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/how/SKILL.md"
+        },
+        {
+          "name": "why",
+          "when": "You need the historical reason for a design or the origin of a number.",
+          "output": "Investigates rationale and evidence rather than only current behavior.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/why/SKILL.md"
+        },
+        {
+          "name": "teach",
+          "when": "You want to learn a subsystem or change.",
+          "output": "An accessible explanation of how and/or why.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/teach/SKILL.md"
+        },
+        {
+          "name": "recall",
+          "when": "You need to recover context from recent work across chats.",
+          "output": "Reconstructs relevant prior work.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/recall/SKILL.md"
+        },
+        {
+          "name": "blast-radius",
+          "when": "You suspect an apparently small change could break other consumers.",
+          "output": "Investigates affected paths beyond the diff and tests the key safety assumption.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/blast-radius/SKILL.md"
+        }
+      ]
+    },
+    {
+      "title": "Design and execution",
+      "kind": "Skill",
+      "items": [
+        {
+          "name": "architect",
+          "when": "A change crosses function boundaries or risks committing to the wrong shape.",
+          "output": "Sketches data types, signatures and module boundaries before implementation.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/architect/SKILL.md"
+        },
+        {
+          "name": "arena",
+          "when": "You need genuinely different attempts at the same problem.",
+          "output": "Parallel candidates, cross-judgment, selected base, synthesis and verification.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/arena/SKILL.md"
+        },
+        {
+          "name": "swarm",
+          "when": "Independent slices or a race can be delegated in parallel.",
+          "output": "Aggregates worker findings; cloud-agent support depends on harness.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/swarm/SKILL.md"
+        },
+        {
+          "name": "figure-it-out",
+          "when": "A large or unusual task does not fit the standard playbooks.",
+          "output": "Constructs a custom rigorous run.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/figure-it-out/SKILL.md"
+        },
+        {
+          "name": "typescript-best-practices",
+          "when": "You are editing TypeScript or TSX.",
+          "output": "Applies language-specific design and coding standards.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/typescript-best-practices/SKILL.md"
+        }
+      ]
+    },
+    {
+      "title": "Verification and review",
+      "kind": "Skill",
+      "items": [
+        {
+          "name": "interrogate",
+          "when": "You want a diff or contested design challenged.",
+          "output": "Independent model review panel and adjudicated findings.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/interrogate/SKILL.md"
+        },
+        {
+          "name": "tdd",
+          "when": "A bug has a practical, inexpensive local regression test.",
+          "output": "Failing test, fix and passing regression; not mandatory for every bug.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/tdd/SKILL.md"
+        },
+        {
+          "name": "benchmark-checklist",
+          "when": "A measured speedup or regression will influence a decision.",
+          "output": "Checks workload, limiter, repeatability, errors and actual work performed.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/benchmark-checklist/SKILL.md"
+        },
+        {
+          "name": "create-verification-skill",
+          "when": "Agents cannot yet drive the real app or service programmatically.",
+          "output": "Project-local verification skill and feature map, exercised before handoff.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/create-verification-skill/SKILL.md"
+        },
+        {
+          "name": "maintain-verification-skill",
+          "when": "Existing app verification has drifted.",
+          "output": "Updates verification and feature map to current behavior.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/maintain-verification-skill/SKILL.md"
+        },
+        {
+          "name": "create-formal-verification-skill",
+          "when": "Concurrency, retries or other invariants exceed ordinary test coverage.",
+          "output": "Project-local formal model/checker suited to the property.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/create-formal-verification-skill/SKILL.md"
+        },
+        {
+          "name": "maintain-formal-verification-skill",
+          "when": "The implementation covered by a formal model changes.",
+          "output": "Synchronizes model and distinguishes drift from genuine failures.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/maintain-formal-verification-skill/SKILL.md"
+        },
+        {
+          "name": "statechart",
+          "when": "You need to understand a TLA+ model or Lean proof.",
+          "output": "Mermaid representations and paths to violated or unproved properties.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/statechart/SKILL.md"
+        }
+      ]
+    },
+    {
+      "title": "Communication and continuity",
+      "kind": "Skill",
+      "items": [
+        {
+          "name": "bro",
+          "when": "The last explanation was too technical.",
+          "output": "Restates the previous answer in plain language.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/bro/SKILL.md"
+        },
+        {
+          "name": "ketchup",
+          "when": "You need to catch up on the current chat since your last message.",
+          "output": "Concise progress, decisions and outstanding calls.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/ketchup/SKILL.md"
+        },
+        {
+          "name": "ketchup-video",
+          "when": "You prefer a video recap of the current chat.",
+          "output": "Short subtitled slide video and text decisions.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/ketchup-video/SKILL.md"
+        },
+        {
+          "name": "unslop",
+          "when": "Prose is generic, verbose or recognizably AI-styled.",
+          "output": "Rewrites for direct, specific communication.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/unslop/SKILL.md"
+        },
+        {
+          "name": "no-comments",
+          "when": "A diff needs a review of unnecessary comments.",
+          "output": "Independent review of code comments before review.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/no-comments/SKILL.md"
+        },
+        {
+          "name": "technical-writing",
+          "when": "You need an RFC, README, PR description or commit message.",
+          "output": "Applies a technical-writing standard.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/technical-writing/SKILL.md"
+        },
+        {
+          "name": "show-me-your-work",
+          "when": "A long run needs auditable decisions.",
+          "output": "Maintains an execution decision log.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/show-me-your-work/SKILL.md"
+        },
+        {
+          "name": "make-bot-ui",
+          "when": "You specifically need a page triggering Grok bots via webhooks.",
+          "output": "A specialized bot-trigger interface, not a general engineering workflow.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/make-bot-ui/SKILL.md"
+        }
+      ]
+    },
+    {
+      "title": "Improve the agent",
+      "kind": "Skill",
+      "items": [
+        {
+          "name": "reflect",
+          "when": "A completed task produced lessons worth retaining.",
+          "output": "Proposes durable skill changes from session evidence.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/reflect/SKILL.md"
+        },
+        {
+          "name": "correct",
+          "when": "Agents repeatedly make the same mistake in a repository.",
+          "output": "Moves enforcement into architecture, types, lint or tests before documentation; tests against real past failures.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/correct/SKILL.md"
+        },
+        {
+          "name": "no-prose",
+          "when": "Agent-facing rules and skills are bloated or redundant.",
+          "output": "Replaces enforceable instructions with checks and prunes the remainder via blinded ablation.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/no-prose/SKILL.md"
+        },
+        {
+          "name": "automate-me",
+          "when": "Your working habits should become a reusable personal mode.",
+          "output": "Drafts or updates a mode skill from preferences and session evidence.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/automate-me/SKILL.md"
+        }
+      ]
+    },
+    {
+      "title": "Principles: core",
+      "kind": "Principle",
+      "items": [
+        {
+          "name": "principle-laziness-protocol",
+          "when": "A diff or abstraction is growing.",
+          "output": "Prefer deletion and the least change that meets the goal.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-laziness-protocol/SKILL.md"
+        },
+        {
+          "name": "principle-foundational-thinking",
+          "when": "Before writing logic.",
+          "output": "Settle data structures and shared state first.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-foundational-thinking/SKILL.md"
+        },
+        {
+          "name": "principle-redesign-from-first-principles",
+          "when": "A new requirement changes an existing design.",
+          "output": "Reconsider the design as if the requirement had always existed.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-redesign-from-first-principles/SKILL.md"
+        },
+        {
+          "name": "principle-attack-the-premise",
+          "when": "Repeated fixes share a failed assumption.",
+          "output": "Test the assumption directly.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-attack-the-premise/SKILL.md"
+        },
+        {
+          "name": "principle-subtract-before-you-add",
+          "when": "An addition or rewrite is planned.",
+          "output": "Remove obsolete complexity before building.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-subtract-before-you-add/SKILL.md"
+        },
+        {
+          "name": "principle-minimize-reader-load",
+          "when": "Code is difficult to trace.",
+          "output": "Reduce layers, hidden state and unnecessary indirection.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-minimize-reader-load/SKILL.md"
+        },
+        {
+          "name": "principle-outcome-oriented-execution",
+          "when": "A phased migration has a target architecture.",
+          "output": "Converge on the target rather than preserving temporary designs.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-outcome-oriented-execution/SKILL.md"
+        },
+        {
+          "name": "principle-experience-first",
+          "when": "Product scope and implementation convenience conflict.",
+          "output": "Prioritize user experience.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-experience-first/SKILL.md"
+        },
+        {
+          "name": "principle-exhaust-the-design-space",
+          "when": "A novel design has no clear precedent.",
+          "output": "Compare competing prototypes before committing.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-exhaust-the-design-space/SKILL.md"
+        },
+        {
+          "name": "principle-build-the-lever",
+          "when": "Nontrivial work could benefit from reusable tooling.",
+          "output": "Build a repeatable tool or proof rather than performing it manually.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-build-the-lever/SKILL.md"
+        }
+      ]
+    },
+    {
+      "title": "Principles: architecture",
+      "kind": "Principle",
+      "items": [
+        {
+          "name": "principle-model-the-domain",
+          "when": "Stateful or branching logic repeats assumptions.",
+          "output": "Represent the domain with explicit structures.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-model-the-domain/SKILL.md"
+        },
+        {
+          "name": "principle-boundary-discipline",
+          "when": "Validation, error handling or adapters are involved.",
+          "output": "Validate at boundaries and keep core logic clean.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-boundary-discipline/SKILL.md"
+        },
+        {
+          "name": "principle-type-system-discipline",
+          "when": "Designing types and signatures.",
+          "output": "Make illegal states difficult or impossible to represent.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-type-system-discipline/SKILL.md"
+        },
+        {
+          "name": "principle-make-operations-idempotent",
+          "when": "Commands may retry or crash.",
+          "output": "Ensure repeated operations converge safely.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-make-operations-idempotent/SKILL.md"
+        },
+        {
+          "name": "principle-migrate-callers-then-delete-legacy-apis",
+          "when": "Replacing an internal API.",
+          "output": "Migrate callers and remove obsolete APIs together.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md"
+        },
+        {
+          "name": "principle-separate-before-serializing-shared-state",
+          "when": "Concurrent actors could mutate the same resource.",
+          "output": "Remove unnecessary sharing before coordinating access.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md"
+        }
+      ]
+    },
+    {
+      "title": "Principles: evidence and execution",
+      "kind": "Principle",
+      "items": [
+        {
+          "name": "principle-prove-it-works",
+          "when": "Before declaring a task complete.",
+          "output": "Verify the real behavior, not merely code inspection.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-prove-it-works/SKILL.md"
+        },
+        {
+          "name": "principle-fix-root-causes",
+          "when": "A symptom has an underlying cause.",
+          "output": "Repair the mechanism rather than masking symptoms.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-fix-root-causes/SKILL.md"
+        },
+        {
+          "name": "principle-explain-the-number",
+          "when": "A quantitative result is reported.",
+          "output": "Explain what the measurement represents and its limitations.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-explain-the-number/SKILL.md"
+        },
+        {
+          "name": "principle-test-behavior-not-implementation",
+          "when": "Writing tests.",
+          "output": "Assert observable contracts rather than incidental internal structure.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-test-behavior-not-implementation/SKILL.md"
+        },
+        {
+          "name": "principle-sequence-verifiable-units",
+          "when": "A multi-step change is planned.",
+          "output": "Verify each independently meaningful step.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-sequence-verifiable-units/SKILL.md"
+        },
+        {
+          "name": "principle-guard-the-context-window",
+          "when": "Large transcripts or artifacts consume context.",
+          "output": "Reduce bulky evidence before bringing it into the main thread.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-guard-the-context-window/SKILL.md"
+        },
+        {
+          "name": "principle-never-block-on-the-human",
+          "when": "A question can be answered by available evidence.",
+          "output": "Investigate independently; preserve human decisions and permission boundaries.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-never-block-on-the-human/SKILL.md"
+        },
+        {
+          "name": "principle-encode-lessons-in-structure",
+          "when": "A failure teaches a durable lesson.",
+          "output": "Embed the prevention in the system rather than repeating a reminder.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/principle-encode-lessons-in-structure/SKILL.md"
+        }
+      ]
+    },
+    {
+      "title": "Playbooks inside poteto-mode",
+      "kind": "Playbook",
+      "items": [
+        {
+          "name": "investigation",
+          "when": "Read-only explanation or recommendation.",
+          "output": "Trace sources, explain with evidence; no code changes.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/investigation.md"
+        },
+        {
+          "name": "bug-fix",
+          "when": "Incorrect behavior or regression.",
+          "output": "Reproduce, isolate cause, fix minimally and replay original reproduction.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/bug-fix.md"
+        },
+        {
+          "name": "feature",
+          "when": "New behavior.",
+          "output": "Trace, architect, delegate, verify and prepare PR.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/feature.md"
+        },
+        {
+          "name": "refactoring",
+          "when": "Change structure without changing behavior.",
+          "output": "Pin contract, simplify, migrate and prove equivalence.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/refactoring.md"
+        },
+        {
+          "name": "perf-issue",
+          "when": "One-off performance problem.",
+          "output": "Measure baseline, ground fix in trace, remeasure.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/perf-issue.md"
+        },
+        {
+          "name": "hillclimb",
+          "when": "Repeated improvement of a measurable objective.",
+          "output": "Freeze sensitive harness; one hypothesis, measurement and keep/revert per iteration.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/hillclimb.md"
+        },
+        {
+          "name": "runtime-forensics",
+          "when": "Diagnose a live process.",
+          "output": "Capture and instrument runtime evidence; deliver diagnosis, not fix.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/runtime-forensics.md"
+        },
+        {
+          "name": "trace-forensics",
+          "when": "A capture already exists.",
+          "output": "Analyze fixed artifact and map findings to source.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/trace-forensics.md"
+        },
+        {
+          "name": "prototype",
+          "when": "An empirical or design decision is unsettled.",
+          "output": "Isolated throwaway alternatives, evidence and recommendation; feature build follows.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/prototype.md"
+        },
+        {
+          "name": "visual-parity",
+          "when": "A migration must look identical.",
+          "output": "Freeze screenshots and use pixel comparison without baseline tampering.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/visual-parity.md"
+        },
+        {
+          "name": "authoring-a-skill",
+          "when": "Create or modify an agent skill.",
+          "output": "Use authoring tool, validate references and test structural cases.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md"
+        },
+        {
+          "name": "eval",
+          "when": "A workflow or skill change needs empirical comparison.",
+          "output": "Preregister, isolate conditions, blind candidates and judges, check adherence.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/eval.md"
+        },
+        {
+          "name": "multi-phase-plan",
+          "when": "A multi-PR or phased plan is requested.",
+          "output": "Dependency graph, scoped PRs and verification gates; stop before implementation.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md"
+        },
+        {
+          "name": "opening-a-pr",
+          "when": "Prepare a change for review.",
+          "output": "Isolated worktree, clean commits and PR conventions.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/opening-a-pr.md"
+        },
+        {
+          "name": "babysit",
+          "when": "Drive or inspect PR status.",
+          "output": "Handle conflicts, review threads and CI; stop at merge-ready without merge authorization.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/babysit.md"
+        },
+        {
+          "name": "shipping",
+          "when": "Land a verified stack.",
+          "output": "Independent real-artifact verification and bottom-up merges of eligible PRs.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/shipping.md"
+        },
+        {
+          "name": "autonomous-run",
+          "when": "Drive one task to a checkable finish condition.",
+          "output": "Repeat evidence-driven changes and checkpoint progress; depends on wake support.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/autonomous-run.md"
+        },
+        {
+          "name": "autopilot-full",
+          "when": "Authorized queue of PRs may be built and merged.",
+          "output": "Parallel owners, independent review and explicit merge gates.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/autopilot-full.md"
+        },
+        {
+          "name": "autopilot-stack",
+          "when": "Queue of PRs must not be merged.",
+          "output": "Verified green PRs handed back; explicit no-merge gate.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/autopilot-stack.md"
+        },
+        {
+          "name": "session-pickup",
+          "when": "Resume a specific branch or chat.",
+          "output": "Reconstruct state, identify pending work and verify inherited claims.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/session-pickup.md"
+        },
+        {
+          "name": "pause-safely",
+          "when": "User explicitly asks to pause.",
+          "output": "Safe boundary, durable checkpoint and resume note.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/pause-safely.md"
+        },
+        {
+          "name": "worktree-cleanup",
+          "when": "Audit old worktrees or simulators.",
+          "output": "Identify candidates, protect active/pinned work and obtain decisions before destructive loss.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md"
+        }
+      ]
+    },
+    {
+      "title": "Benny automation pack (separate)",
+      "kind": "Automation",
+      "items": [
+        {
+          "name": "setup-benny",
+          "when": "Install or reconfigure the Benny pack.",
+          "output": "Configure routing, Slack, tracker, repository and control adapter.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/automations/benny/skills/setup-benny/SKILL.md"
+        },
+        {
+          "name": "triage-issue-reports",
+          "when": "Configured Benny triage receives a Slack issue report.",
+          "output": "Evidence review, classification, routing and deduplicated ticket handling.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/automations/benny/skills/triage-issue-reports/SKILL.md"
+        },
+        {
+          "name": "reproduce-and-fix-issues",
+          "when": "Configured Benny repro receives a triaged issue.",
+          "output": "Reproduce through app adapter and open bounded draft PR only after proof.",
+          "source": "https://github.com/cursor/plugins/blob/0a7e681e52d45436846fd182ca728e7d5b5f7435/pstack/automations/benny/skills/reproduce-and-fix-issues/SKILL.md"
+        }
+      ]
+    }
+  ]
+}
