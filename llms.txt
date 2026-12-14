@@ -24,6 +24,8 @@ follows the tool and says so.
   between sessions — the on-disk layout, the prompt text that governs it and the switches that turn
   it off, read out of both installed binaries and compared across 15 dimensions.
 
+- [pstack — Skill Map & Engineering Playbooks](https://johnmiroki.github.io/ai-snacks/pstack/): source-linked reference to 60 skills, 22 playbooks and three Benny automation skills.
+
 ## Machine-readable data
 
 - [Claude Code commands as Markdown](https://johnmiroki.github.io/ai-snacks/claude-code-cheatsheet/commands.md): the full command index as plain Markdown.
@@ -41,6 +43,8 @@ follows the tool and says so.
 - [Auto-memory as Markdown](https://johnmiroki.github.io/ai-snacks/agent-memory/memory.md): both mechanisms and the comparison as plain Markdown.
 - [Auto-memory as JSON](https://johnmiroki.github.io/ai-snacks/agent-memory/memory.json): the same as structured data — each lifecycle stage with
   the verbatim strings behind it, the artefacts each tool writes, and every comparison row.
+- [pstack as Markdown](https://johnmiroki.github.io/ai-snacks/pstack/skills.md): the complete reference in plain Markdown.
+- [pstack as JSON](https://johnmiroki.github.io/ai-snacks/pstack/skills.json): the same inventory and editorial guide as structured data.
 - [Everything as one file](https://johnmiroki.github.io/ai-snacks/llms-full.txt): every page's Markdown concatenated.
 
 ## About

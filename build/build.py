@@ -1988,7 +1988,8 @@ PAGES = [(S.BASE, "1.0", S.SITE_UPDATED),
          (S.SKILLS, "0.9", S.UPDATED),
          (S.CODEX, "0.9", S.CODEX_UPDATED),
          (S.COMPARE, "0.9", S.COMPARE_UPDATED),
-         (S.MEMORY, "0.9", S.MEM_UPDATED)]
+         (S.MEMORY, "0.9", S.MEM_UPDATED),
+         (S.PSTACK, "0.9", S.PSTACK_UPDATED)]
 
 
 def build_site_files(markdown, counts, skill_counts, codex_counts, compare_counts, memory_counts):
@@ -2018,6 +2019,8 @@ follows the tool and says so.
   between sessions — the on-disk layout, the prompt text that governs it and the switches that turn
   it off, read out of both installed binaries and compared across {memdims} dimensions.
 
+- [pstack — Skill Map & Engineering Playbooks]({pstack}): source-linked reference to 60 skills, 22 playbooks and three Benny automation skills.
+
 ## Machine-readable data
 
 - [Claude Code commands as Markdown]({cs}commands.md): the full command index as plain Markdown.
@@ -2035,6 +2038,8 @@ follows the tool and says so.
 - [Auto-memory as Markdown]({mem}memory.md): both mechanisms and the comparison as plain Markdown.
 - [Auto-memory as JSON]({mem}memory.json): the same as structured data — each lifecycle stage with
   the verbatim strings behind it, the artefacts each tool writes, and every comparison row.
+- [pstack as Markdown]({pstack}skills.md): the complete reference in plain Markdown.
+- [pstack as JSON]({pstack}skills.json): the same inventory and editorial guide as structured data.
 - [Everything as one file]({base}llms-full.txt): every page's Markdown concatenated.
 
 ## About
@@ -2050,7 +2055,7 @@ follows the tool and says so.
            cmp=S.COMPARE, cmppairs=compare_counts["pairedJobs"],
            cmpcc=compare_counts["onlyClaudeCode"], cmpcx=compare_counts["onlyCodex"],
            cmpcaps=compare_counts["capabilities"],
-           mem=S.MEMORY, memdims=memory_counts["dimensions"])
+           mem=S.MEMORY, memdims=memory_counts["dimensions"], pstack=S.PSTACK)
     (ROOT / "llms.txt").write_text(llms, encoding="utf-8")
 
     (ROOT / "llms-full.txt").write_text(
@@ -2131,8 +2136,11 @@ def main():
         json.dumps(mem_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (MEM_OUT / "memory.md").write_text(mem_markdown, encoding="utf-8")
 
+    from pstack.render import render as render_pstack
+    pstack_markdown = render_pstack(ROOT)
     build_site_files(markdown + "\n\n---\n\n" + sk_markdown + "\n\n---\n\n" + cx_markdown
-                     + "\n\n---\n\n" + cmp_markdown + "\n\n---\n\n" + mem_markdown,
+                     + "\n\n---\n\n" + cmp_markdown + "\n\n---\n\n" + mem_markdown
+                     + "\n\n---\n\n" + pstack_markdown,
                      counts, sk_payload["counts"], cx_counts, cmp_payload["counts"],
                      mem_payload["counts"])
 
@@ -2144,6 +2152,7 @@ def main():
                "claude-code-vs-codex/index.html", "claude-code-vs-codex/compare.json",
                "claude-code-vs-codex/compare.md",
                "agent-memory/index.html", "agent-memory/memory.json", "agent-memory/memory.md",
+               "pstack/index.html", "pstack/skills.json", "pstack/skills.md",
                "llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml", ".nojekyll"]
     for f in written:
         print("  %-42s %8d bytes" % (f, (ROOT / f).stat().st_size))

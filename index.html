@@ -54,16 +54,28 @@
     "url": "https://johnmiroki.github.io/ai-snacks/",
     "description": "Reference pages for AI developer tools, each a single self-contained HTML file.",
     "isPartOf": { "@id": "https://johnmiroki.github.io/ai-snacks/#website" },
-    "dateModified": "2026-08-02",
+    "dateModified": "2026-12-14",
     "mainEntity": {
       "@type": "ItemList",
       "name": "Reference pages",
-      "numberOfItems": 5,
+      "numberOfItems": 6,
       "itemListOrder": "https://schema.org/ItemListOrderDescending",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
+          "url": "https://johnmiroki.github.io/ai-snacks/pstack/",
+          "item": {
+            "@type": "TechArticle",
+            "@id": "https://johnmiroki.github.io/ai-snacks/pstack/#article",
+            "name": "pstack — Skill Map & Engineering Playbooks",
+            "url": "https://johnmiroki.github.io/ai-snacks/pstack/",
+            "description": "A source-linked guide to 60 pstack skills, 22 playbooks and three Benny automation skills: when to use each, how they compose, and what the design can and cannot guarantee."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
           "url": "https://johnmiroki.github.io/ai-snacks/agent-memory/",
           "item": {
             "@type": "TechArticle",
@@ -75,7 +87,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 3,
           "url": "https://johnmiroki.github.io/ai-snacks/claude-code-vs-codex/",
           "item": {
             "@type": "TechArticle",
@@ -87,7 +99,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "url": "https://johnmiroki.github.io/ai-snacks/codex-cheatsheet/",
           "item": {
             "@type": "TechArticle",
@@ -99,7 +111,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "url": "https://johnmiroki.github.io/ai-snacks/claude-code-built-in-skills/",
           "item": {
             "@type": "TechArticle",
@@ -111,7 +123,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "url": "https://johnmiroki.github.io/ai-snacks/claude-code-cheatsheet/",
           "item": {
             "@type": "TechArticle",
@@ -292,6 +304,12 @@
 
   <main class="shelf">
     <!-- To add a snack: create <slug>/index.html, then copy this <a class="snack"> block and edit it. -->
+    <a class="snack" href="pstack/">
+      <span class="snack-top"><span class="snack-title">pstack: Skill Map &amp; Engineering Playbooks</span><span class="go" aria-hidden="true">&#8594;</span></span>
+      <p>What each skill does, when to use it, how poteto-mode routes work, and what evidence supports the design. Every entry links to a pinned source.</p>
+      <span class="facts"><span class="fact">60 skills</span><span class="fact">22 playbooks</span><span class="fact">3 Benny skills</span><span class="fact stamp">updated 2026-12-14</span></span>
+    </a>
+
     <a class="snack" href="agent-memory/">
       <span class="snack-top">
         <span class="snack-title">Auto-Memory: Claude Code vs Codex</span>
@@ -407,6 +425,7 @@
       <a href="codex-cheatsheet/codex-commands.json">codex-commands.json</a>
       <a href="claude-code-vs-codex/compare.json">compare.json</a>
       <a href="agent-memory/memory.json">memory.json</a>
+      <a href="pstack/skills.json">pstack skills.json</a>
       <span>&mdash; every page also exists as plain text and structured data.</span>
     </p>
   </main>
