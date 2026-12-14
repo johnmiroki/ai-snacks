@@ -1,5 +1,15 @@
 (() => {
   const byId = id => document.getElementById(id);
+  // Use an ordinary file URL online. Saved copies retain the embedded ZIP.
+  const embedded = document.querySelector('a.primary[download]');
+  if (embedded && /^https?:$/.test(location.protocol)) {
+    const direct = byId('direct');
+    const data = embedded.href;
+    embedded.href = direct.href;
+    direct.href = data;
+    direct.download = embedded.download;
+    direct.textContent = 'Offline ZIP fallback';
+  }
   const rows = [...document.querySelectorAll('tbody tr')];
   const controls = rows.map(row => [...row.querySelectorAll('input,select')]);
   const names = ['Claude Code', 'Codex CLI'];
