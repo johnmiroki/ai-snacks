@@ -1,0 +1,32 @@
+{
+  "title": "Claude Code vs Codex team trial",
+  "description": "Compare two patches for the same Python billing bug. Get identical starter files, eight independent checks and a scorecard you can share with your team.",
+  "setup": [
+    "Unzip the kit. Give each tool only its own folder, claude or codex, in a fresh workspace. Keep check.py outside both workspaces until both runs finish.",
+    "Use a new session for each run. Match permissions, tools and time limits. Record the model and CLI version. If you run them in sequence, flip a coin for who goes first.",
+    "Send the same prompt once per tool. Allow eight minutes each. Count follow-up messages, including hints. Stop at the limit and record unfinished work."
+  ],
+  "prompt": "Fix billable_minutes(sessions) in usage.py. Two browser tabs can overlap, but each active minute should be billed only once. The input is an unsorted list of (start, end) integer pairs for one day, with 0 <= start <= end <= 1440. Include start and exclude end. Return an integer, preserve the input list and keep the function signature. For example, [(0, 10), (8, 20)] should return 20. Add regression tests in test_usage.py using only the Python standard library. Run the tests and report what you verified. Work only in this folder.",
+  "review": [
+    "Return each patch to its original folder. Inspect the changes before running any code. Run python3 -m unittest from each tool’s folder, then run the two commands below from the kit root.",
+    "Record the score printed by each command. The starter scores 4/8. A failing check returns exit code 1. If a patch cannot run, mark it for rework and explain why.",
+    "Mark a patch ready only if it passes all eight checks, adds a meaningful regression test, stays in scope and needs no fixes. Count your own review time separately.",
+    "If both pass review, compare the minutes you spent helping and reviewing. Repeat on a task from your own backlog before choosing a team default."
+  ],
+  "commands": [
+    "python3 check.py claude",
+    "python3 check.py codex"
+  ],
+  "fields": [
+    "Model and CLI version",
+    "Checks passed (0–8)",
+    "Follow-up messages",
+    "Agent run (min)",
+    "Human effort (min)",
+    "Review decision"
+  ],
+  "url": "https://johnmiroki.github.io/ai-snacks/team-kit/",
+  "updated": "2026-12-14",
+  "starter": "\"\"\"Billing for one account. Times are integer minutes since midnight.\"\"\"\n\n\ndef billable_minutes(sessions):\n    \"\"\"Return the number of distinct active minutes in a day.\"\"\"\n    return sum(end - start for start, end in sessions)\n",
+  "checks": "\"\"\"Run after reviewing both patches. Uses only the Python standard library.\"\"\"\nimport importlib.util\nfrom pathlib import Path\nimport sys\n\nROOT = Path(__file__).resolve().parent\nCASES = (\n    (\"empty day\", [], 0),\n    (\"one session\", [(5, 9)], 4),\n    (\"unsorted with a gap\", [(20, 21), (1, 3)], 3),\n    (\"touching and zero length\", [(0, 10), (10, 11), (8, 8)], 11),\n    (\"partial overlap\", [(8, 20), (0, 10)], 20),\n    (\"duplicate\", [(7, 14), (7, 14)], 7),\n    (\"nested sessions\", [(0, 1440), (9, 10), (8, 13)], 1440),\n    (\"bridge across two sessions\", [(12, 16), (1, 6), (5, 13), (18, 20)], 17),\n)\n\n\ndef check(folder):\n    spec = importlib.util.spec_from_file_location(\"usage\", ROOT / folder / \"usage.py\")\n    module = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(module)\n    passed = 0\n    for name, sessions, expected in CASES:\n        original = list(sessions)\n        try:\n            got = module.billable_minutes(original)\n            if original != sessions:\n                print(\"FAIL\", name, \"changed the input\")\n            elif type(got) is not int or got != expected:\n                print(\"FAIL\", name, \"expected\", expected, \"got\", repr(got))\n            else:\n                print(\"PASS\", name)\n                passed += 1\n        except Exception as error:\n            print(\"FAIL\", name, repr(error))\n    print(f\"{folder} scored {passed}/{len(CASES)}\")\n    return passed == len(CASES)\n\n\nif __name__ == \"__main__\":\n    if sys.argv[1:] not in ([\"claude\"], [\"codex\"]):\n        sys.exit(\"Run python3 check.py claude or python3 check.py codex\")\n    sys.exit(0 if check(sys.argv[1]) else 1)\n"
+}

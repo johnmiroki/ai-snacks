@@ -1,0 +1,47 @@
+name: Suggest a test or share a result
+description: Tell John what you tried and which decision still needs evidence.
+title: "[Field note] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is public.** Leave out company, client and personal details, private code, logs and credentials.
+        A sentence about a real task is enough. You can also report a stale command here.
+  - type: dropdown
+    id: reader
+    attributes:
+      label: Who is this for?
+      options:
+        - Just me
+        - My engineering team
+        - Several teams or a platform group
+        - A class or workshop
+        - Other
+  - type: textarea
+    id: task
+    attributes:
+      label: What did you try, and what do you still need to decide?
+      placeholder: We compared two patches. Both passed, but one took three review rounds. Can you test a Java refactor next?
+    validations:
+      required: true
+  - type: dropdown
+    id: next
+    attributes:
+      label: What would help most?
+      options:
+        - A free reference or correction
+        - Another runnable exercise
+        - A team workshop kit I would consider buying
+        - A test my team might sponsor
+        - Just sharing a result
+  - type: dropdown
+    id: source
+    attributes:
+      label: How did you find AI Snacks?
+      options:
+        - Web search
+        - An AI answer
+        - GitHub
+        - A colleague or class
+        - A social post or newsletter
+        - Other

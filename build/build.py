@@ -14,6 +14,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import siteconf as S  # noqa: E402
+import discovery  # noqa: E402
 
 BUILD = pathlib.Path(__file__).resolve().parent
 ROOT = BUILD.parent
@@ -268,6 +269,7 @@ HEAD = """<!doctype html>
 <meta name="twitter:image" content="{url}og.png">
 
 {alts}
+<link rel="alternate" type="application/atom+xml" href="{feed}" title="AI Snacks updates">
 <link rel="sitemap" type="application/xml" href="../sitemap.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 \
 100 100'%3E%3Ctext x='50' y='54' font-size='76' text-anchor='middle' dominant-baseline='central'\
@@ -278,8 +280,8 @@ HEAD = """<!doctype html>
 def page_head(title, desc, url, ld, ogtitle, ogalt, icon, alts, updated=S.UPDATED):
     links = "\n".join('<link rel="alternate" type="%s" href="%s" title="%s">' % a for a in alts)
     body = json.dumps(ld, indent=2, ensure_ascii=False).replace("</", "<\\/")
-    return HEAD.format(title=title, desc=desc, url=url, author=S.AUTHOR, site=S.SITE_NAME,
-                       build=S.BUILD, updated=updated, ogtitle=ogtitle, ogalt=ogalt,
+    return HEAD.format(title=esc(title), desc=esc(desc), url=url, author=S.AUTHOR, site=S.SITE_NAME,
+                       build=S.BUILD, updated=updated, ogtitle=esc(ogtitle), ogalt=esc(ogalt), feed=S.FEED,
                        icon=icon, alts=links,
                        ld='<script type="application/ld+json">\n%s\n</script>\n' % body)
 
@@ -319,7 +321,8 @@ def build_cheatsheet_page(prerender):
                "JSON dataset of every command and flag")])
 
     cut = frag.index("</style>") + len("</style>")
-    return head + frag[:cut] + "\n</head>\n<body>\n" + frag[cut:].lstrip("\n") + "\n</body>\n</html>\n"
+    page = head + frag[:cut] + "\n</head>\n<body>\n" + frag[cut:].lstrip("\n") + "\n</body>\n</html>\n"
+    return discovery.reference(page, S.CHEATSHEET)
 
 
 # ============================================================ the bundled-skills page
@@ -452,7 +455,8 @@ def build_skills_page(data):
                "JSON dataset of every bundled skill and its prompt")])
 
     cut = frag.index("</style>") + len("</style>")
-    return head + frag[:cut] + "\n</head>\n<body>\n" + frag[cut:].lstrip("\n") + "\n</body>\n</html>\n"
+    page = head + frag[:cut] + "\n</head>\n<body>\n" + frag[cut:].lstrip("\n") + "\n</body>\n</html>\n"
+    return discovery.reference(page, S.SKILLS)
 
 
 def skills_ld(data):
@@ -655,7 +659,8 @@ def build_codex_page(prerender, counts):
                "JSON dataset of every command, flag and feature")])
 
     cut = frag.index("</style>") + len("</style>")
-    return head + frag[:cut] + "\n</head>\n<body>\n" + frag[cut:].lstrip("\n") + "\n</body>\n</html>\n"
+    page = head + frag[:cut] + "\n</head>\n<body>\n" + frag[cut:].lstrip("\n") + "\n</body>\n</html>\n"
+    return discovery.reference(page, S.CODEX)
 
 
 # ============================================================ the auto-memory page
@@ -810,7 +815,8 @@ def build_memory_page(data):
                "JSON dataset of both mechanisms and the comparison")])
 
     cut = frag.index("</style>") + len("</style>")
-    return head + frag[:cut] + "\n</head>\n<body>\n" + frag[cut:].lstrip("\n") + "\n</body>\n</html>\n"
+    page = head + frag[:cut] + "\n</head>\n<body>\n" + frag[cut:].lstrip("\n") + "\n</body>\n</html>\n"
+    return discovery.reference(page, S.MEMORY)
 
 
 def memory_ld(data):
@@ -1710,7 +1716,8 @@ def build_compare_page(data, cc_payload, cx_payload, cc_counts, cx_counts):
                "JSON dataset of every pairing and both leftovers")])
 
     cut = frag.index("</style>") + len("</style>")
-    return head + frag[:cut] + "\n</head>\n<body>\n" + frag[cut:].lstrip("\n") + "\n</body>\n</html>\n"
+    page = head + frag[:cut] + "\n</head>\n<body>\n" + frag[cut:].lstrip("\n") + "\n</body>\n</html>\n"
+    return discovery.reference(page, S.COMPARE)
 
 
 def compare_ld(stats):
@@ -1989,7 +1996,8 @@ PAGES = [(S.BASE, "1.0", S.SITE_UPDATED),
          (S.CODEX, "0.9", S.CODEX_UPDATED),
          (S.COMPARE, "0.9", S.COMPARE_UPDATED),
          (S.MEMORY, "0.9", S.MEM_UPDATED),
-         (S.PSTACK, "0.9", S.PSTACK_UPDATED)]
+         (S.PSTACK, "0.9", S.PSTACK_UPDATED),
+         (S.KIT, "0.9", S.KIT_UPDATED)]
 
 
 def build_site_files(markdown, counts, skill_counts, codex_counts, compare_counts, memory_counts):
@@ -2003,6 +2011,7 @@ follows the tool and says so.
 
 ## Pages
 
+- [Claude Code vs Codex team trial]({kit}): a Python billing bug, eight checks and a downloadable offline scorecard for comparing patches on the same task.
 - [Claude Code Command Index]({cs}): every slash command, bundled skill, `claude` CLI subcommand
   and launch flag in Claude Code build {build} — {total} commands and {flags} flags, extracted from
   the installed binary, probed for availability, and linked to the official docs.
@@ -2023,6 +2032,8 @@ follows the tool and says so.
 
 ## Machine-readable data
 
+- [Team trial as Markdown]({kit}trial.md): instructions and a blank scorecard.
+- [Team trial as JSON]({kit}trial.json): prompt, starter code, test cases and review criteria.
 - [Claude Code commands as Markdown]({cs}commands.md): the full command index as plain Markdown.
 - [Claude Code commands as JSON]({cs}commands.json): the same inventory as structured data, with
   descriptions, aliases, argument hints, availability and documentation links per command.
@@ -2045,6 +2056,7 @@ follows the tool and says so.
 ## About
 
 - [Source repository]({repo}): all pages, hand-built, no framework.
+- [Atom feed]({feed}): new guides and updated snapshots.
 - [Support the work]({bmc}).
 """.format(site=S.SITE_NAME, desc=S.SITE_DESC, cs=S.CHEATSHEET, sk=S.SKILLS, cx=S.CODEX,
            base=S.BASE, repo=S.REPO, bmc=S.BMC, build=S.BUILD, total=counts["total"],
@@ -2055,7 +2067,8 @@ follows the tool and says so.
            cmp=S.COMPARE, cmppairs=compare_counts["pairedJobs"],
            cmpcc=compare_counts["onlyClaudeCode"], cmpcx=compare_counts["onlyCodex"],
            cmpcaps=compare_counts["capabilities"],
-           mem=S.MEMORY, memdims=memory_counts["dimensions"], pstack=S.PSTACK)
+           mem=S.MEMORY, memdims=memory_counts["dimensions"], pstack=S.PSTACK,
+           kit=S.KIT, feed=S.FEED)
     (ROOT / "llms.txt").write_text(llms, encoding="utf-8")
 
     (ROOT / "llms-full.txt").write_text(
@@ -2138,9 +2151,12 @@ def main():
 
     from pstack.render import render as render_pstack
     pstack_markdown = render_pstack(ROOT)
+    from team_kit.render import render as render_kit
+    kit_markdown, kit_title, kit_desc = render_kit(ROOT, page_head)
+    discovery.write_feed(ROOT, PAGES, kit_title, kit_desc)
     build_site_files(markdown + "\n\n---\n\n" + sk_markdown + "\n\n---\n\n" + cx_markdown
                      + "\n\n---\n\n" + cmp_markdown + "\n\n---\n\n" + mem_markdown
-                     + "\n\n---\n\n" + pstack_markdown,
+                     + "\n\n---\n\n" + pstack_markdown + "\n\n---\n\n" + kit_markdown,
                      counts, sk_payload["counts"], cx_counts, cmp_payload["counts"],
                      mem_payload["counts"])
 
@@ -2153,6 +2169,7 @@ def main():
                "claude-code-vs-codex/compare.md",
                "agent-memory/index.html", "agent-memory/memory.json", "agent-memory/memory.md",
                "pstack/index.html", "pstack/skills.json", "pstack/skills.md",
+               "team-kit/index.html", "team-kit/trial.md", "team-kit/trial.json", "feed.xml",
                "llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml", ".nojekyll"]
     for f in written:
         print("  %-42s %8d bytes" % (f, (ROOT / f).stat().st_size))

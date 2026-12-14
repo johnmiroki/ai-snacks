@@ -220,6 +220,8 @@ await page.setViewportSize({ width: 1200, height: 630 });
 
 for (const [template, out] of [
   [join(BUILD, "og-hub.html"), join(ROOT, "og.png")],
+  [join(BUILD, "team_kit", "og.html"), join(ROOT, "team-kit", "og.png")],
+  [join(BUILD, "pstack", "og.html"), join(ROOT, "pstack", "og.png")],
   [join(CS_SRC, "og.html"), join(CS_OUT, "og.png")],
   [join(SK_SRC, "og.html"), join(SK_OUT, "og.png")],
   [join(CX_SRC, "og.html"), join(CX_OUT, "og.png")],

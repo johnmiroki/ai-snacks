@@ -8,6 +8,7 @@ follows the tool and says so.
 
 ## Pages
 
+- [Claude Code vs Codex team trial](https://johnmiroki.github.io/ai-snacks/team-kit/): a Python billing bug, eight checks and a downloadable offline scorecard for comparing patches on the same task.
 - [Claude Code Command Index](https://johnmiroki.github.io/ai-snacks/claude-code-cheatsheet/): every slash command, bundled skill, `claude` CLI subcommand
   and launch flag in Claude Code build 2.1.220 — 143 commands and 57 flags, extracted from
   the installed binary, probed for availability, and linked to the official docs.
@@ -28,6 +29,8 @@ follows the tool and says so.
 
 ## Machine-readable data
 
+- [Team trial as Markdown](https://johnmiroki.github.io/ai-snacks/team-kit/trial.md): instructions and a blank scorecard.
+- [Team trial as JSON](https://johnmiroki.github.io/ai-snacks/team-kit/trial.json): prompt, starter code, test cases and review criteria.
 - [Claude Code commands as Markdown](https://johnmiroki.github.io/ai-snacks/claude-code-cheatsheet/commands.md): the full command index as plain Markdown.
 - [Claude Code commands as JSON](https://johnmiroki.github.io/ai-snacks/claude-code-cheatsheet/commands.json): the same inventory as structured data, with
   descriptions, aliases, argument hints, availability and documentation links per command.
@@ -50,4 +53,5 @@ follows the tool and says so.
 ## About
 
 - [Source repository](https://github.com/johnmiroki/ai-snacks): all pages, hand-built, no framework.
+- [Atom feed](https://johnmiroki.github.io/ai-snacks/feed.xml): new guides and updated snapshots.
 - [Support the work](https://buymeacoffee.com/john42).

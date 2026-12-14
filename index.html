@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Snacks — single-page references for AI developer tools</title>
-<meta name="description" content="Small, self-contained reference pages for AI developer tools. One HTML file each — no build step, no dependencies, no tracking — checked against the tool rather than its documentation.">
+<title>Claude Code &amp; Codex CLI Cheat Sheets, pstack and Trials | AI Snacks</title>
+<meta name="description" content="Find Claude Code and Codex CLI commands, compare memory settings, look up pstack skills and run the same coding task in both agents. Free offline guides by John.">
 <link rel="canonical" href="https://johnmiroki.github.io/ai-snacks/">
 <meta name="author" content="johnmiroki">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -15,19 +15,20 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Snacks">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="AI Snacks — single-page references for AI developer tools">
-<meta property="og:description" content="Reference pages for AI developer tools, each a single HTML file, each checked against the tool rather than its documentation.">
+<meta property="og:title" content="Claude Code &amp; Codex CLI Cheat Sheets, pstack and Trials | AI Snacks">
+<meta property="og:description" content="Two agents, one billing bug. Run the trial, compare commands or see how Claude Code and Codex CLI remember a project.">
 <meta property="og:url" content="https://johnmiroki.github.io/ai-snacks/">
 <meta property="og:image" content="https://johnmiroki.github.io/ai-snacks/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI Snacks — reference pages for AI tools, checked against the tool rather than its docs">
+<meta property="og:image:alt" content="AI Snacks covers Claude Code, Codex CLI and pstack with six references and a team trial">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AI Snacks — single-page references for AI developer tools">
-<meta name="twitter:description" content="Reference pages for AI developer tools, each a single HTML file, each checked against the tool rather than its documentation.">
+<meta name="twitter:title" content="Claude Code &amp; Codex CLI Cheat Sheets, pstack and Trials | AI Snacks">
+<meta name="twitter:description" content="Two agents, one billing bug. Run the trial, compare commands or see how Claude Code and Codex CLI remember a project.">
 <meta name="twitter:image" content="https://johnmiroki.github.io/ai-snacks/og.png">
 
+<link rel="alternate" type="application/atom+xml" href="feed.xml" title="AI Snacks updates">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Site index for language models">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='54' font-size='74' text-anchor='middle' dominant-baseline='central'%3E%F0%9F%8D%A1%3C/text%3E%3C/svg%3E">
@@ -58,12 +59,23 @@
     "mainEntity": {
       "@type": "ItemList",
       "name": "Reference pages",
-      "numberOfItems": 6,
+      "numberOfItems": 7,
       "itemListOrder": "https://schema.org/ItemListOrderDescending",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
+          "url": "https://johnmiroki.github.io/ai-snacks/team-kit/",
+          "item": {
+            "@type": "LearningResource",
+            "name": "Claude Code vs Codex team trial",
+            "url": "https://johnmiroki.github.io/ai-snacks/team-kit/",
+            "description": "Compare patches for the same Python billing bug with eight checks and an offline scorecard."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
           "url": "https://johnmiroki.github.io/ai-snacks/pstack/",
           "item": {
             "@type": "TechArticle",
@@ -75,7 +87,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 3,
           "url": "https://johnmiroki.github.io/ai-snacks/agent-memory/",
           "item": {
             "@type": "TechArticle",
@@ -87,7 +99,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "url": "https://johnmiroki.github.io/ai-snacks/claude-code-vs-codex/",
           "item": {
             "@type": "TechArticle",
@@ -99,7 +111,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "url": "https://johnmiroki.github.io/ai-snacks/codex-cheatsheet/",
           "item": {
             "@type": "TechArticle",
@@ -111,7 +123,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "url": "https://johnmiroki.github.io/ai-snacks/claude-code-built-in-skills/",
           "item": {
             "@type": "TechArticle",
@@ -123,7 +135,7 @@
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "url": "https://johnmiroki.github.io/ai-snacks/claude-code-cheatsheet/",
           "item": {
             "@type": "TechArticle",
@@ -239,10 +251,26 @@
   }
   .fact.stamp { color:var(--faint); background:transparent; border-style:dashed; }
 
+  .start, .actions {display:flex; gap:8px 18px; align-items:center; flex-wrap:wrap}
+  .start {margin:20px 0 0; font-size:14px}
+  .start a,.more a,.actions a {color:var(--accent); text-underline-offset:3px}
+  .shelf {margin-top:12px}
+  .trial {display:grid; grid-template-columns:1fr auto; align-items:center; gap:14px 24px;
+    padding:22px 24px; border-radius:5px; background:var(--ink); color:var(--surface)}
+  .trial h2 {margin:8px 0; font:600 clamp(19px,3vw,23px)/1.25 var(--mono); letter-spacing:-.025em}
+  .trial small {font:600 11px var(--mono); letter-spacing:.12em; text-transform:uppercase}
+  .trial p {font-size:14px; margin:0; max-width:57ch}
+  .trial a {display:inline-block; width:fit-content; color:var(--ink); background:var(--surface);
+    border-radius:4px; padding:11px 15px; font-size:14px; font-weight:600; text-decoration:none}
+  .trial a:hover {text-decoration:underline; text-underline-offset:3px}
+  .trial a:focus-visible {outline:2px solid currentColor; outline-offset:-4px}
+  .actions {margin:4px 0; font-size:14px}
+  .actions strong {color:var(--ink)}
+  @media(max-width:650px){.trial {grid-template-columns:1fr; padding:18px}.wrap {padding:0 16px}}
   .more {
     margin:0; padding:var(--sp-4) var(--sp-5);
     border:1px dashed var(--rule); border-radius:3px;
-    font-size:13.5px; color:var(--faint);
+    font-size:14px; color:var(--muted);
   }
   .more code { font-family:var(--mono); font-size:.9em; }
 
@@ -290,19 +318,34 @@
 <div class="wrap">
   <header class="masthead">
     <div class="masthead-top">
-      <p class="eyebrow">johnmiroki &middot; one page, one file</p>
+      <p class="eyebrow">johnmiroki &middot; developer field notes</p>
       <a class="coffee" href="https://buymeacoffee.com/john42" target="_blank" rel="noopener noreferrer">
         <span class="cup" aria-hidden="true">&#9749;</span>Buy me a coffee</a>
     </div>
     <h1>AI Snacks<span class="dot">.</span></h1>
     <p class="lede">
-      Reference pages for the AI tools I use every day, each small enough to finish in one sitting.
-      Every one is a single <code>index.html</code> — no build step, no dependencies, no analytics,
-      nothing loaded from anyone else's server.
+      Claude Code and Codex CLI cheat sheets, a pstack skill map and a hands-on team trial.
+      I check each reference against a specific build or source revision. Save any page to use it offline.
     </p>
+    <nav class="start" aria-label="Quick answers">
+      <a href="claude-code-cheatsheet/">Claude Code commands</a>
+      <a href="codex-cheatsheet/">Codex commands</a>
+      <a href="pstack/#poteto-help">Which pstack skill?</a>
+      <a href="agent-memory/#side-by-side">Memory settings</a>
+      <a href="feed.xml">Follow updates</a>
+    </nav>
   </header>
 
   <main class="shelf">
+    <section class="trial" aria-labelledby="trial-heading">
+      <div>
+        <small>Free team kit &middot; Claude Code vs Codex</small>
+        <h2 id="trial-heading">Which patch would you merge?</h2>
+        <p>Two tabs bill 22 minutes for 20 minutes of use. Give both agents the bug, run eight checks and compare your review time.</p>
+      </div>
+      <a href="team-kit/">Run the trial &#8594;</a>
+    </section>
+
     <!-- To add a snack: create <slug>/index.html, then copy this <a class="snack"> block and edit it. -->
     <a class="snack" href="pstack/">
       <span class="snack-top"><span class="snack-title">pstack: Skill Map &amp; Engineering Playbooks</span><span class="go" aria-hidden="true">&#8594;</span></span>
@@ -326,7 +369,7 @@
       <span class="facts">
         <span class="fact">2 mechanisms</span>
         <span class="fact">15 dimensions</span>
-        <span class="fact">34 verbatim quotes</span>
+        <span class="fact">35 verbatim quotes</span>
         <span class="fact">both binaries</span>
         <span class="fact stamp">updated 2026-08-02</span>
       </span>
@@ -412,9 +455,13 @@
       </span>
     </a>
 
-    <p class="more">
-      More on the way. Each one gets its own folder in the <code>ai-snacks</code> repo and a card here.
-    </p>
+    <div class="more">
+      <strong>What should I test next?</strong> Tell me about a decision you had to make, a command that changed or a task your team would pay to see tested.
+      <nav class="actions" aria-label="Participate">
+        <a href="https://github.com/johnmiroki/ai-snacks/issues/new?template=field-note.yml">Leave a public note on GitHub</a>
+        <a href="feed.xml">Subscribe via Atom</a>
+      </nav>
+    </div>
 
     <p class="machine">
       <b>For agents</b>
@@ -426,13 +473,14 @@
       <a href="claude-code-vs-codex/compare.json">compare.json</a>
       <a href="agent-memory/memory.json">memory.json</a>
       <a href="pstack/skills.json">pstack skills.json</a>
+      <a href="team-kit/trial.json">trial.json</a>
       <span>&mdash; every page also exists as plain text and structured data.</span>
     </p>
   </main>
 
   <footer>
     <p>
-      Built by hand and checked against the tools themselves rather than their documentation.
+      By <a href="https://github.com/johnmiroki">John</a>. No analytics or third-party scripts. Support helps me retest new releases.
       Source on <a href="https://github.com/johnmiroki/ai-snacks">GitHub</a>.
     </p>
     <a class="coffee" href="https://buymeacoffee.com/john42" target="_blank" rel="noopener noreferrer">

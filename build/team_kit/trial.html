@@ -1,0 +1,154 @@
+$head
+<style>
+:root {
+  color-scheme: light; --bg:#f6f7fa; --ink:#15171e; --paper:#fff; --muted:#525a70;
+  --line:#dce0ed; --link:#394bbb; --fill:#3445b3; --warm:#995410; --tint:#eceffd;
+  --mono:ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark; --bg:#10121b; --paper:#181c2a; --ink:#f0f2fb; --muted:#adb4cb;
+    --line:#363d52; --link:#abb5ff; --warm:#f4be7a; --tint:#232b48;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme: dark; --bg:#10121b; --paper:#181c2a; --ink:#f0f2fb; --muted:#adb4cb;
+  --line:#363d52; --link:#abb5ff; --warm:#f4be7a; --tint:#232b48;
+}
+* {box-sizing:border-box}
+body {margin:0 auto; max-width:990px; padding:0 clamp(16px,4vw,40px); background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,sans-serif}
+a {color:var(--link); text-underline-offset:.22em}
+a:hover {text-decoration-thickness:2px}
+button,input,textarea,select,.primary {font:inherit; font-size:15px; color:inherit; background:var(--paper); padding:10px 13px; border:1px solid var(--line); border-radius:5px}
+input,textarea,select {width:100%; min-width:0}
+input,select {font-size:16px; padding:8px}
+button:not([hidden]),.primary {display:inline-block; cursor:pointer; font-weight:600; text-decoration:none}
+.primary {color:white; background:var(--fill); border-color:var(--fill)}
+button:hover,.primary:hover {box-shadow:0 0 0 2px var(--link)}
+:focus-visible {outline:3px solid var(--link); outline-offset:3px}
+header,footer,.row {display:flex; gap:12px 20px; align-items:center; flex-wrap:wrap}
+header,footer {padding:22px 0; font-size:14px}
+header a:first-child {margin-right:auto; font:700 16px var(--mono); text-decoration:none}
+header button {font-size:13px; padding:6px 10px}
+section,aside,footer {border-top:1px solid var(--line)}
+section,aside {padding:30px 0}
+.hero {display:grid; grid-template-columns:1.18fr 1fr; align-items:center; gap:32px; padding:44px 0 30px}
+.tag, .num {font:600 12px var(--mono); letter-spacing:.09em; text-transform:uppercase; color:var(--link)}
+h1,h2 {font-family:var(--mono); line-height:1.15; letter-spacing:-.045em; text-wrap:balance}
+h1 {font-size:clamp(32px,4.9vw,48px); margin:14px 0}
+h2 {font-size:clamp(22px,3.3vw,28px); margin:0 0 16px}
+.num {margin-right:12px; vertical-align:middle}
+p {margin:10px 0 16px; max-width:74ch}
+.lede,li,.note,figcaption {color:var(--muted)}
+.lede {font-size:17px; margin-bottom:22px}
+.note,figcaption {font-size:14px}
+figure {margin:0; padding:22px; background:var(--paper); border:1px solid var(--line); border-radius:8px}
+figcaption {padding-top:14px; border-top:1px solid var(--line)}
+figure strong {color:var(--ink)}
+svg {display:block; width:100%; margin:14px auto; font:14px var(--mono); fill:var(--ink)}
+.support {background:var(--tint); padding:18px 22px; border:none; border-radius:6px; margin-bottom:26px}
+.support p {margin:0; flex:1 1 420px; font-size:14px}
+.support a {font-weight:600}
+ol {padding-left:22px; margin:10px 0 18px; max-width:80ch}
+li {padding:2px 0 5px 5px}
+li::marker {color:var(--link);font-family:var(--mono)}
+pre,code {font-family:var(--mono)}
+pre {font-size:14px; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--paper); padding:18px; border:1px solid var(--line); border-left:3px solid var(--link); border-radius:4px}
+table {table-layout:fixed; width:100%; border-collapse:collapse; font-size:15px}
+td,th {text-align:left; border-bottom:1px solid var(--line); padding:8px 6px; overflow-wrap:anywhere}
+th[scope=row] {font-weight:500}
+thead th {font-family:var(--mono); color:var(--link)}
+label {display:block; margin:16px 0 6px}
+textarea {resize:vertical}
+output {display:block; margin:14px 0; font-weight:600; color:var(--link)}
+footer {padding-bottom:46px}
+@media(max-width:730px) {
+  .hero {grid-template-columns:1fr; gap:16px; padding-top:26px}
+  figure {padding:16px}
+  svg {max-width:340px}
+  td, th {font-size:13px; padding:6px 3px}
+  select,input {padding:8px 3px}
+  header {gap:12px}
+}
+@media print {
+  body {background:white; color:black; font-size:11pt}
+  header,footer,button:not([hidden]),.primary,.support,.share,.hero figure,.note {display:none}
+  .hero {display:block; padding:10px 0}
+  h1 {font-size:20pt}
+  section {padding:12px 0; break-inside:avoid}
+  pre {font-size:9pt}
+  #scorecard {break-before:page}
+  input,textarea,select {color:black; background:white}
+}
+</style>
+</head>
+<body>
+<header><a href="$home">← AI Snacks</a><a href="#scorecard">Scorecard</a><a href="$feed">Atom feed</a><button hidden id="theme" type="button">Theme</button></header>
+<main>
+  <section class="hero">
+    <div>
+      <span class="tag">Team trial · Python 3.9+</span>
+      <h1>Claude Code vs Codex CLI</h1>
+      <p class="lede">Which patch would you merge? Give both agents the same billing bug, run eight checks and compare the time you spent reviewing each fix.</p>
+      <div class="row">$download <a href="#prompt">Read the prompt</a></div>
+      <p class="note">Two starter folders, a test runner and an offline scorecard. Bring your own access to both tools.</p>
+    </div>
+    <figure>
+      <span class="tag">The bug · duplicate billing</span>
+      <svg viewBox="0 0 320 146" role="img" aria-label="Tab A runs from minute 0 to minute 10. Tab B runs from minute 8 to 20. Two minutes overlap.">
+        <g stroke="var(--line)" stroke-dasharray="3 4"><path d="M58 24V132M154 24V132M178 24V132M298 24V132"/></g>
+        <g text-anchor="middle"><text x="58" y="16">0</text><text x="154" y="16">8</text><text x="178" y="16">10</text><text x="298" y="16">20</text></g>
+        <text y="50">Tab A</text><text y="84">Tab B</text><text y="125">Bill</text>
+        <rect x="58" y="34" width="120" height="22" rx="3" fill="var(--link)"/>
+        <rect x="154" y="68" width="144" height="22" rx="3" fill="var(--warm)"/>
+        <rect x="154" y="26" width="24" height="72" fill="var(--warm)" opacity=".15"/>
+        <rect x="58" y="109" width="240" height="22" rx="3" fill="var(--ink)"/>
+        <text x="178" y="125" text-anchor="middle" fill="var(--paper)">20 min</text>
+      </svg>
+      <figcaption>The code bills <strong>22 minutes</strong>. The customer was active for <strong>20</strong>. The fix must handle duplicate, nested and out-of-order sessions.</figcaption>
+    </figure>
+  </section>
+  <aside class="support row" id="support">
+    <p><strong>Pay what you want.</strong> The full kit is free. If it saved you prep time, consider US$$5 solo or US$$25 for a team, or the equivalent in your currency. Mention “AI Snacks kit” so I know what helped.</p>
+    <a href="$bmc" target="_blank" rel="noopener noreferrer">Support on Buy Me a Coffee ↗</a>
+  </aside>
+  <section id="prompt">
+    <h2><span class="num">01</span>Run the same task twice</h2>
+    <ol>$setup</ol>
+    <pre id="brief">$prompt</pre>
+    <div class="row"><button hidden data-copy="brief" type="button">Copy prompt</button><a href="$compare">Compare CLI commands</a></div>
+  </section>
+  <section id="checks">
+    <h2><span class="num">02</span>Check the patches</h2>
+    <ol>$review</ol>
+    <pre>$commands</pre>
+  </section>
+  <section id="scorecard">
+    <h2><span class="num">03</span>Compare the review effort</h2>
+    <p class="note">Count the minutes you spent prompting, helping and reviewing under human effort. Entries stay on this page. Save your report before closing it.</p>
+    <table aria-label="Trial scorecard">
+      <thead><tr><th scope="col">Measure</th><th scope="col">Claude Code</th><th scope="col">Codex CLI</th></tr></thead>
+      <tbody>$rows</tbody>
+    </table>
+    <label for="notes">What changed your decision? What would you test next?</label>
+    <textarea id="notes" rows="3" maxlength="2000"></textarea>
+    <output id="result" aria-live="polite"></output>
+    <div class="row">
+      <button type="button" class="primary" id="export" hidden>Save Markdown report ↓</button>
+      <a href="#support">Support the next trial</a>
+    </div>
+    <noscript>The ZIP includes a blank Markdown scorecard. You can also print this page.</noscript>
+  </section>
+  <aside class="share">
+    <h2>Give another team the same test</h2>
+    <p id="invite">Two browser tabs, 22 minutes billed, 20 minutes used. Which coding agent would you trust with the fix? Try the same prompt and eight checks in Claude Code and Codex CLI. $url</p>
+    <div class="row"><button type="button" hidden data-copy="invite">Copy invitation</button><a href="$feedback">Suggest the next test on GitHub</a></div>
+    <p class="note">GitHub feedback is public. No scores or notes are sent with either link.</p>
+  </aside>
+</main>
+<footer><a href="$home">All guides</a><a href="$repo">Source</a><a href="${url}trial.md">Markdown</a><a href="${url}trial.json">JSON</a><a href="$feed">Follow updates</a><span>By johnmiroki</span></footer>
+<script>
+$script
+</script>
+</body>
+</html>

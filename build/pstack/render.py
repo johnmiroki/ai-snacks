@@ -1,7 +1,8 @@
 """Render the pstack reference from a single editorial data source."""
 import json
 from html import escape
-from pathlib import Path
+import discovery
+import siteconf as S
 
 def render(root):
     src = root / "build" / "pstack"
@@ -22,6 +23,18 @@ def render(root):
     template = (src / "pstack.html").read_text(encoding="utf-8")
     assert template.count("<!-- CONTENT -->") == 1
     page = template.replace("<!-- CONTENT -->", "\n".join(sections) + "\n" + "\n".join(cards))
+    page = page.replace("</head>", f"""
+<link rel="alternate" type="application/atom+xml" href="{S.FEED}" title="AI Snacks updates">
+<link rel="alternate" type="text/markdown" href="skills.md" title="pstack guide">
+<link rel="alternate" type="application/json" href="skills.json" title="pstack inventory">
+<meta property="og:image" content="{S.PSTACK}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pstack skill map with 60 skills, 22 playbooks and 3 Benny skills">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{S.PSTACK}og.png">
+</head>""")
+    page = discovery.reference(page, S.PSTACK)
     md = "# " + data["title"] + "\n\n" + data["description"] + "\n\nSource: " + data["upstream"] + "\n\nUpdated: " + data["date"] + "\n\n"
     md += "\n".join("## " + s["title"] + "\n\n" + s["body"] + "\n" for s in data["sections"]) + "\n"
     md += "\n".join("## " + g["title"] + "\n\n" + "\n".join("- [" + i["name"] + "](" + i["source"] + "): **When:** " + i["when"] + " **Result:** " + i["output"] for i in g["items"]) + "\n" for g in groups)

@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>AI Snacks</title>
+  <id>https://johnmiroki.github.io/ai-snacks/</id>
+  <updated>2026-12-14T00:00:00Z</updated>
+  <link rel="self" href="https://johnmiroki.github.io/ai-snacks/feed.xml" type="application/atom+xml" />
+  <link rel="alternate" href="https://johnmiroki.github.io/ai-snacks/" />
+  <author>
+    <name>johnmiroki</name>
+  </author>
+  <entry>
+    <title>Claude Code vs Codex team trial</title>
+    <summary>Compare two patches for the same Python billing bug. Get identical starter files, eight independent checks and a scorecard you can share with your team.</summary>
+    <link rel="alternate" href="https://johnmiroki.github.io/ai-snacks/team-kit/" />
+    <id>https://johnmiroki.github.io/ai-snacks/team-kit/</id>
+    <updated>2026-12-14T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>pstack skill map and playbooks</title>
+    <summary>Choose a workflow from 60 skills, 22 playbooks and three Benny skills. Check each against its pinned source.</summary>
+    <link rel="alternate" href="https://johnmiroki.github.io/ai-snacks/pstack/" />
+    <id>https://johnmiroki.github.io/ai-snacks/pstack/</id>
+    <updated>2026-12-14T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Auto-Memory in Claude Code and Codex — How Each One Remembers</title>
+    <summary>How Claude Code 2.1.220 and Codex CLI 0.146.0 each write, store and recall memory between sessions — read out of both installed binaries, compared side by side.</summary>
+    <link rel="alternate" href="https://johnmiroki.github.io/ai-snacks/agent-memory/" />
+    <id>https://johnmiroki.github.io/ai-snacks/agent-memory/</id>
+    <updated>2026-08-02T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Claude Code vs Codex CLI — Command by Command</title>
+    <summary>Claude Code 2.1.220 and OpenAI Codex CLI 0.146.0 side by side: 43 jobs both ship a command for, 69 only Claude Code has, 55 only Codex has, plus sandboxing, permissions, hooks and config — measured, not quoted from the docs.</summary>
+    <link rel="alternate" href="https://johnmiroki.github.io/ai-snacks/claude-code-vs-codex/" />
+    <id>https://johnmiroki.github.io/ai-snacks/claude-code-vs-codex/</id>
+    <updated>2026-08-02T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Codex CLI Cheat Sheet — 122 Commands, Flags &amp; Features</title>
+    <summary>Every OpenAI Codex CLI command in build 0.146.0: 46 slash commands, 68 subcommands, 21 launch flags and 100 feature flags. Read from the running CLI, not the docs.</summary>
+    <link rel="alternate" href="https://johnmiroki.github.io/ai-snacks/codex-cheatsheet/" />
+    <id>https://johnmiroki.github.io/ai-snacks/codex-cheatsheet/</id>
+    <updated>2026-08-02T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Claude Code Bundled Skills — All 35 Prompts, In Full</title>
+    <summary>The complete prompt behind every skill bundled inside Claude Code build 2.1.220 — all 35 of them, read out of the shipped binary and reproduced verbatim.</summary>
+    <link rel="alternate" href="https://johnmiroki.github.io/ai-snacks/claude-code-built-in-skills/" />
+    <id>https://johnmiroki.github.io/ai-snacks/claude-code-built-in-skills/</id>
+    <updated>2026-07-26T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Claude Code Cheat Sheet — 143 Commands &amp; 57 Flags</title>
+    <summary>Every Claude Code command in build 2.1.220: 96 native slash commands, 23 bundled skills, 14 CLI subcommands and 57 launch flags. Searchable and linked to the docs.</summary>
+    <link rel="alternate" href="https://johnmiroki.github.io/ai-snacks/claude-code-cheatsheet/" />
+    <id>https://johnmiroki.github.io/ai-snacks/claude-code-cheatsheet/</id>
+    <updated>2026-07-26T00:00:00Z</updated>
+  </entry>
+</feed>

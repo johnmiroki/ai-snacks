@@ -6,10 +6,19 @@ server.
 
 **→ [johnmiroki.github.io/ai-snacks](https://johnmiroki.github.io/ai-snacks/)**
 
+## Start with a decision
+
+- **Which patch would I merge?** [Download the Claude Code vs Codex trial](https://johnmiroki.github.io/ai-snacks/team-kit/). Give both agents the same billing bug and compare eight checks, follow-ups and human effort. The complete ZIP is free. Contributions are optional.
+- **Switching agents?** [Compare 43 common tasks](https://johnmiroki.github.io/ai-snacks/claude-code-vs-codex/) or [look up memory settings](https://johnmiroki.github.io/ai-snacks/agent-memory/#side-by-side).
+- **Choosing a pstack skill?** [Start with the pinned skill map](https://johnmiroki.github.io/ai-snacks/pstack/#poteto-help).
+
+[Follow updates via Atom](https://johnmiroki.github.io/ai-snacks/feed.xml) · [Suggest a test on GitHub (public)](https://github.com/johnmiroki/ai-snacks/issues/new?template=field-note.yml) · [Sponsor AI Snacks](https://buymeacoffee.com/john42)
+
 ## On the shelf
 
 | Snack | What it is | Also as |
 | --- | --- | --- |
+| [Claude Code vs Codex team trial](https://johnmiroki.github.io/ai-snacks/team-kit/) | A Python exercise, checks and offline review scorecard | [json](https://johnmiroki.github.io/ai-snacks/team-kit/trial.json) · [md](https://johnmiroki.github.io/ai-snacks/team-kit/trial.md) |
 | [pstack — Skill Map & Engineering Playbooks](https://johnmiroki.github.io/ai-snacks/pstack/) | 60 top-level skills, 22 internal playbooks and three Benny skills, with a practical map and source-linked editorial assessment | [json](https://johnmiroki.github.io/ai-snacks/pstack/skills.json) · [md](https://johnmiroki.github.io/ai-snacks/pstack/skills.md) |
 | [Auto-Memory in Claude Code and Codex](https://johnmiroki.github.io/ai-snacks/agent-memory/) | How each tool writes, stores and recalls memory between sessions — the on-disk layout, the prompt text that governs it and the switches that turn it off, read out of both installed binaries and compared across 15 dimensions | [json](https://johnmiroki.github.io/ai-snacks/agent-memory/memory.json) · [md](https://johnmiroki.github.io/ai-snacks/agent-memory/memory.md) |
 | [Claude Code vs Codex CLI](https://johnmiroki.github.io/ai-snacks/claude-code-vs-codex/) | The two agents command for command — 43 jobs both ship a command for, quoted in each build's own words, 69 commands only Claude Code has and 55 only Codex has, plus 13 capability differences measured from the running CLIs | [json](https://johnmiroki.github.io/ai-snacks/claude-code-vs-codex/compare.json) · [md](https://johnmiroki.github.io/ai-snacks/claude-code-vs-codex/compare.md) |
@@ -27,6 +36,8 @@ ai-snacks/
 ├── llms.txt                            site index for language models
 ├── llms-full.txt                       every page's Markdown, concatenated
 ├── robots.txt                          crawl directives + sitemap pointer
+├── feed.xml                            Atom updates, keyed by stable guide URLs
+├── team-kit/                           exercise, embedded ZIP and scorecard
 ├── sitemap.xml                         one entry per page
 ├── .nojekyll                           serve files as-is, no Jekyll pass
 ├── claude-code-cheatsheet/             one folder per snack
@@ -91,6 +102,12 @@ GitHub Pages serves the repo root, so a folder named `<slug>` is reachable at
 
 Everything outside `build/` and the two hand-maintained pages is **generated**. Editing a published
 file directly is wasted work — the next build overwrites it.
+
+## Keeping the trial and feed reproducible
+
+Edit the exercise under `build/team_kit/`. The ZIP embeds two copies of the same starter, the independent checker, prompt, guide and offline scorecard. The page embeds the ZIP as data so no server or download tracker is needed. The starter should pass 4 of 8 checks. Run `python3 -B build/test_site.py` after building.
+
+Keep `build/discovery.py` in sync with the sitemap when adding pages. The feed uses the original content dates, so a navigation change does not look like a new test run. The public field-note form is optional. It receives only the data the reader submits to GitHub.
 
 ## Building
 
