@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 36" width="190" height="36" role="img" aria-label="Sponsor AI Snacks">
+  <rect width="190" height="36" fill="#3f4fc0" rx="6"/>
+  <path d="M21 25L14 18C9 12 17 7 21 13C25 7 33 12 28 18Z" fill="none" stroke="white" stroke-linejoin="round" stroke-width="1.8"/>
+  <text x="40" y="23" fill="white" font-family="Arial, sans-serif" font-weight="600" font-size="14">Sponsor AI Snacks</text>
+</svg>

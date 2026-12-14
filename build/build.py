@@ -2169,7 +2169,8 @@ def main():
                "claude-code-vs-codex/compare.md",
                "agent-memory/index.html", "agent-memory/memory.json", "agent-memory/memory.md",
                "pstack/index.html", "pstack/skills.json", "pstack/skills.md",
-               "team-kit/index.html", "team-kit/trial.md", "team-kit/trial.json", "feed.xml",
+               "team-kit/index.html", "team-kit/trial.md", "team-kit/trial.json",
+               "team-kit/ai-snacks-team-trial.zip", "feed.xml",
                "llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml", ".nojekyll"]
     for f in written:
         print("  %-42s %8d bytes" % (f, (ROOT / f).stat().st_size))

@@ -73,7 +73,11 @@ class SiteTest(unittest.TestCase):
         page = Page("team-kit/index.html")
         data = json.loads((ROOT / "team-kit/trial.json").read_text(encoding="utf-8"))
         encoded, = [link.split(',', 1)[1] for link in page.links if link.startswith('data:application/zip;base64,')]
-        with zipfile.ZipFile(io.BytesIO(base64.b64decode(encoded, validate=True))) as z, tempfile.TemporaryDirectory() as tmp:
+        direct = "ai-snacks-team-trial.zip"
+        self.assertIn(S.KIT + direct, page.links)
+        blob = base64.b64decode(encoded, validate=True)
+        self.assertEqual(blob, (ROOT / "team-kit" / direct).read_bytes())
+        with zipfile.ZipFile(io.BytesIO(blob)) as z, tempfile.TemporaryDirectory() as tmp:
             self.assertIsNone(z.testzip())
             self.assertCountEqual(z.namelist(), ['claude/usage.py', 'codex/usage.py', 'prompt.txt',
                                                   'README.md', 'check.py', 'scorecard.html'])

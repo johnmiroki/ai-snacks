@@ -6,13 +6,15 @@ server.
 
 **→ [johnmiroki.github.io/ai-snacks](https://johnmiroki.github.io/ai-snacks/)**
 
+[![Sponsor AI Snacks via Buy Me a Coffee](.github/sponsor.svg)](https://buymeacoffee.com/john42)
+
 ## Start with a decision
 
-- **Which patch would I merge?** [Download the Claude Code vs Codex trial](https://johnmiroki.github.io/ai-snacks/team-kit/). Give both agents the same billing bug and compare eight checks, follow-ups and human effort. The complete ZIP is free. Contributions are optional.
+- **Which patch would I merge?** [Try Claude Code vs Codex](https://johnmiroki.github.io/ai-snacks/team-kit/) · [Download ZIP](https://johnmiroki.github.io/ai-snacks/team-kit/ai-snacks-team-trial.zip). Give both agents the same billing bug and compare eight checks, follow-ups and human effort. The complete ZIP is free. Contributions are optional.
 - **Switching agents?** [Compare 43 common tasks](https://johnmiroki.github.io/ai-snacks/claude-code-vs-codex/) or [look up memory settings](https://johnmiroki.github.io/ai-snacks/agent-memory/#side-by-side).
 - **Choosing a pstack skill?** [Start with the pinned skill map](https://johnmiroki.github.io/ai-snacks/pstack/#poteto-help).
 
-[Follow updates via Atom](https://johnmiroki.github.io/ai-snacks/feed.xml) · [Suggest a test on GitHub (public)](https://github.com/johnmiroki/ai-snacks/issues/new?template=field-note.yml) · [Sponsor AI Snacks](https://buymeacoffee.com/john42)
+[Follow updates via Atom](https://johnmiroki.github.io/ai-snacks/feed.xml) · [Suggest a test on GitHub (public)](https://github.com/johnmiroki/ai-snacks/issues/new?template=field-note.yml)
 
 ## On the shelf
 
@@ -105,7 +107,7 @@ file directly is wasted work — the next build overwrites it.
 
 ## Keeping the trial and feed reproducible
 
-Edit the exercise under `build/team_kit/`. The ZIP embeds two copies of the same starter, the independent checker, prompt, guide and offline scorecard. The page embeds the ZIP as data so no server or download tracker is needed. The starter should pass 4 of 8 checks. Run `python3 -B build/test_site.py` after building.
+Edit the exercise under `build/team_kit/`. The ZIP embeds two copies of the same starter, the independent checker, prompt, guide and offline scorecard. The page embeds the ZIP for offline use and offers the same bytes via a shareable direct link. The starter should pass 4 of 8 checks. Run `python3 -B build/test_site.py` after building.
 
 Keep `build/discovery.py` in sync with the sitemap when adding pages. The feed uses the original content dates, so a navigation change does not look like a new test run. The public field-note form is optional. It receives only the data the reader submits to GitHub.
 
@@ -117,7 +119,7 @@ python3 build/build.py    # always — assembles the site
 ```
 
 `capture.mjs` opens both command-index sources in headless Chromium, snapshots the JavaScript-built
-cards into each page's `extract.json` and `prerender.json`, and screenshots all four OG images.
+cards into each page's `extract.json` and `prerender.json`, and captures the social previews.
 `build.py` needs nothing but the checked-in JSON, so the usual edit-and-rebuild loop is Python only.
 It verifies the Claude capture still holds 143 commands and 57 flags, the skill data still holds 35
 skills, and the Codex capture still holds 122 commands, 21 flags and 100 feature switches, and stops
@@ -188,7 +190,7 @@ Every page ships three ways: as HTML for people, as Markdown and JSON for agents
   deep-linkable and unchanged between builds.
 - **`llms.txt`** indexes the site for language models; **`llms-full.txt`** is the whole thing in one
   fetch.
-- **Structured data.** The hub carries `WebSite` + `CollectionPage`; each page carries `TechArticle`,
+- **Structured data.** The hub carries `WebSite` + `CollectionPage`; each reference carries `TechArticle`,
   a `Dataset` pointing at its JSON, and a `BreadcrumbList`.
 
 `robots.txt` here is served at `/ai-snacks/robots.txt`. Crawlers only read the one at the domain

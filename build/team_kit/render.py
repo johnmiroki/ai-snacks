@@ -82,6 +82,7 @@ def render(root, head_builder):
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, content.encode("utf-8"))
+    (out / "ai-snacks-team-trial.zip").write_bytes(pack.getvalue())
     download = ('<a class="primary" download="ai-snacks-team-trial.zip" '
                 'href="data:application/zip;base64,' + b64encode(pack.getvalue()).decode("ascii")
                 + '">Download free kit ↓</a>')
