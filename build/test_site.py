@@ -91,6 +91,15 @@ class SiteTest(unittest.TestCase):
         self.assertLessEqual({i["name"] for _, i in items}, page.anchors)
         self.assertEqual({i["name"]: [x["prompt"] for x in i["examples"]] for k, i in items if k == "Skill"}, page.examples)
 
+    def test_pstack_coffee_button(self):
+        head, body = (ROOT / "pstack/index.html").read_text(encoding="utf-8").split("</head>")
+        button = (f'<a class="coffee" href="{S.BMC}" target="_blank" rel="noopener noreferrer">'
+                  '<span class="cup" aria-hidden="true">&#9749;</span>Buy me a coffee</a>')
+        self.assertEqual(head.count(".coffee{"), 1)
+        self.assertEqual(body.split("</header>")[0].count(button), 1)
+        self.assertEqual(body.split("<footer>")[1].count(button), 1)
+        self.assertEqual(Page("pstack/index.html").links.count(S.BMC), 2)
+
     def test_offline_kit(self):
         page = Page("team-kit/index.html")
         data = json.loads((ROOT / "team-kit/trial.json").read_text(encoding="utf-8"))
