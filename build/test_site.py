@@ -23,6 +23,8 @@ class Page(HTMLParser):
         self.links = []
         self.anchors = set()
         self.meta = {}
+        self.examples = {}
+        self.card = self.reading = None
         self.feed((ROOT / path).read_text(encoding="utf-8"))
         self.close()
 
@@ -30,6 +32,11 @@ class Page(HTMLParser):
         a = dict(attrs)
         if 'id' in a:
             self.anchors.add(a['id'])
+        if tag == 'article':
+            self.card = a['id']
+        if tag == 'pre':
+            self.reading = self.examples.setdefault(self.card, [])
+            self.reading.append('')
         if tag == 'a' and 'href' in a:
             self.links.append(a['href'])
         if tag == 'link':
@@ -38,6 +45,14 @@ class Page(HTMLParser):
             self.meta[a['property']] = a['content']
         if tag == 'script' and a.get('src'):
             raise ValueError("External script on a self-contained page")
+
+    def handle_endtag(self, tag):
+        if tag == 'pre':
+            self.reading = None
+
+    def handle_data(self, data):
+        if self.reading is not None:
+            self.reading[-1] += data
 
 
 class SiteTest(unittest.TestCase):
@@ -68,6 +83,13 @@ class SiteTest(unittest.TestCase):
                             self.assertIn(anchor, pages[dest].anchors)
                     else:
                         self.assertTrue((ROOT / dest.removeprefix(S.BASE)).is_file(), dest)
+
+    def test_pstack_examples(self):
+        page = Page("pstack/index.html")
+        data = json.loads((ROOT / "pstack/skills.json").read_text(encoding="utf-8"))
+        items = [(g["kind"], i) for g in data["groups"] for i in g["items"]]
+        self.assertLessEqual({i["name"] for _, i in items}, page.anchors)
+        self.assertEqual({i["name"]: [x["prompt"] for x in i["examples"]] for k, i in items if k == "Skill"}, page.examples)
 
     def test_offline_kit(self):
         page = Page("team-kit/index.html")
