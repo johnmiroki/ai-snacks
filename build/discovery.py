@@ -50,7 +50,8 @@ def write_feed(root, pages, kit_title, kit_desc):
     articles = {
         S.KIT: (kit_title, kit_desc),
         S.PSTACK: ("pstack skill map and playbooks",
-                   "Choose a workflow from 60 skills, 22 playbooks and three Benny skills. Check each against its pinned source."),
+                   "Choose a workflow from 60 skills, 22 playbooks and three Benny skills. Each workflow skill has an "
+                   "example prompt to copy. Check each against its pinned source."),
         S.MEMORY: (S.MEM_TITLE, S.MEM_DESC),
         S.COMPARE: (S.CMP_TITLE, S.CMP_DESC),
         S.CODEX: (S.CX_TITLE, S.CX_DESC),
